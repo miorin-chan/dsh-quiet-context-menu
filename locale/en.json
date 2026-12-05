@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Quiet context menu",
+    "description": "Suppresses accidental single-item Copy menus on right-click while keeping native Copy on selected text, input edit menus, and DSH menus.",
+    "detail": "docs/DETAIL.md"
+  }
+}

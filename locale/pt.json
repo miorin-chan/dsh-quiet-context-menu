@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Menu de contexto discreto",
+    "description": "Evita o menu nativo apenas com Copy ao clicar com o botão direito sem seleção, mantendo Copy no texto selecionado, menus de edição e menus do DSH."
+  }
+}

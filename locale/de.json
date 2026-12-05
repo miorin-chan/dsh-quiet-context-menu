@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Ruhiges Kontextmenü",
+    "description": "Unterdrückt versehentliche native Copy-Kontextmenüs ohne Textauswahl und erhält das Kopieren markierter Texte, Eingabemenüs und DSH-Menüs."
+  }
+}

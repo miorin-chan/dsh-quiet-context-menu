@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+  <defs>
+    <linearGradient id="quiet-context-menu-card" x1="7.5" y1="9" x2="27.5" y2="28.5" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6FB2EE"/>
+      <stop offset="1" stop-color="#3E58D6"/>
+    </linearGradient>
+    <linearGradient id="quiet-context-menu-badge" x1="21.5" y1="6.5" x2="30.5" y2="15.5" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8FD3FF"/>
+      <stop offset="1" stop-color="#4B62E1"/>
+    </linearGradient>
+    <mask id="quiet-context-menu-card-mask" maskUnits="userSpaceOnUse" x="6" y="6" width="24" height="24">
+      <rect x="6" y="6" width="24" height="24" fill="white"/>
+      <path d="M12 16.25H22M12 21.75H18.5" stroke="black" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="26" cy="11" r="6.75" fill="black"/>
+    </mask>
+    <mask id="quiet-context-menu-badge-mask" maskUnits="userSpaceOnUse" x="20" y="5" width="12" height="12">
+      <rect x="20" y="5" width="12" height="12" fill="white"/>
+      <path d="M23.6 13.4L28.4 8.6" stroke="black" stroke-width="2" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect x="7.5" y="10" width="20.5" height="18.5" rx="4.5"
+        fill="url(#quiet-context-menu-card)" mask="url(#quiet-context-menu-card-mask)"/>
+  <circle cx="26" cy="11" r="5"
+          fill="url(#quiet-context-menu-badge)" mask="url(#quiet-context-menu-badge-mask)"/>
+</svg>
