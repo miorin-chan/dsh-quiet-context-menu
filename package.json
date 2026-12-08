@@ -1,7 +1,6 @@
 {
   "name": "@miorin/dsh-quiet-context-menu",
   "version": "0.1.0",
-  "private": true,
   "license": "MIT",
   "description": "Suppresses accidental single-item native Copy context menus while preserving intentional selection copy, editable menus, and built-in context menus.",
   "type": "module",
@@ -59,5 +58,17 @@
     "@types/node": "22.20.5",
     "esbuild": "0.28.2",
     "typescript": "5.7.3"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/miorin-chan/dsh-quiet-context-menu.git"
+  },
+  "homepage": "https://github.com/miorin-chan/dsh-quiet-context-menu#readme",
+  "bugs": {
+    "url": "https://github.com/miorin-chan/dsh-quiet-context-menu/issues"
   }
 }
