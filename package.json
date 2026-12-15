@@ -1,6 +1,6 @@
 {
   "name": "@miorin/dsh-quiet-context-menu",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "license": "MIT",
   "description": "Suppresses accidental single-item native Copy context menus while preserving intentional selection copy, editable menus, and built-in context menus.",
   "type": "module",
