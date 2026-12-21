@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "owner": "@miorin/dsh-quiet-context-menu",
+  "items": [
+    {
+      "id": "enabled",
+      "control": "switch",
+      "title": {
+        "de": "Ruhiges Kontextmenü",
+        "en": "Quiet context menu",
+        "es": "Menú contextual discreto",
+        "fr": "Menu contextuel discret",
+        "ja": "静かなコンテキストメニュー",
+        "pt": "Menu de contexto discreto",
+        "ru": "Тихое контекстное меню",
+        "zh": "安静右键菜单"
+      },
+      "options": [
+        {
+          "id": "on",
+          "label": {
+            "de": "Ein",
+            "en": "On",
+            "es": "Activado",
+            "fr": "Activé",
+            "ja": "オン",
+            "pt": "Ativado",
+            "ru": "Вкл.",
+            "zh": "开启"
+          },
+          "target": { "enabled": true }
+        },
+        {
+          "id": "off",
+          "label": {
+            "de": "Aus",
+            "en": "Off",
+            "es": "Desactivado",
+            "fr": "Désactivé",
+            "ja": "オフ",
+            "pt": "Desativado",
+            "ru": "Выкл.",
+            "zh": "关闭"
+          },
+          "target": { "enabled": false }
+        }
+      ]
+    }
+  ]
+}
