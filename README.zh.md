@@ -15,6 +15,6 @@
 
 ## 安装
 
-随外观 Atlas（`@miorin/dsh-atlas-visual`）默认启用；也可独立检出并执行 `pnpm install && npm test`，
-再在 DeepSeek Harness 的 **插件** → **添加插件** 中链接本目录。
+可独立安装 `@miorin/dsh-quiet-context-menu` 或通过 **模块模块化改良计划**（`@miorin/dsh-atlas-atlas`）按需启用；
+也可检出本目录并执行 `pnpm install && npm test`，再在 DeepSeek Harness 的 **插件** → **添加插件** 中链接本目录。
 维护与验证说明见[文档索引](docs/README.md)。

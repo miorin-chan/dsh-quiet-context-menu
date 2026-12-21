@@ -5,7 +5,7 @@
 
 ## 范围与结构
 
-- 本 bundle 可独立安装，也是外观 Atlas（`@miorin/dsh-atlas-visual`）的默认启用成员。
+- 本 bundle 独立安装，并可由 `@miorin/dsh-atlas-atlas` / `@miorin/dsh-atlas-profile` 按需启用。
   [浏览器源码](src/client/index.ts) 维护零优先级控件 `user-select: none` 样式与 `pointerdown`
   （`document` 捕获）+ `contextmenu`（`window` 冒泡）拦截逻辑。
   [Host 源码](src/host/index.ts) 是供 [bundle patch](cordis.patch.yml) 加载的空 Host 模块。
