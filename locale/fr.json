@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Menu contextuel discret",
-    "description": "Empêche l’apparition accidentelle du menu natif Copy sans sélection tout en conservant Copy sur le texte sélectionné, les menus de saisie et les menus DSH."
+    "description": "Empêche le menu système Copy d’apparaître quand vous faites un clic droit sur un bouton ou une zone vide. La copie du texte sélectionné et les menus de saisie restent disponibles."
   }
 }

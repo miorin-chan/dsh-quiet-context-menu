@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Menú contextual discreto",
-    "description": "Evita que aparezca el menú nativo de solo Copy al hacer clic derecho sin selección y conserva Copy en texto seleccionado, menús de edición y menús de DSH."
+    "description": "Evita que aparezca el menú Copy del sistema al hacer clic derecho en un botón o un espacio vacío. Copiar texto seleccionado y los menús de edición siguen funcionando."
   }
 }

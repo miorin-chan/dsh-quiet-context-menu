@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Quiet context menu",
-    "description": "Suppresses accidental single-item Copy menus on right-click while keeping native Copy on selected text, input edit menus, and DSH menus.",
+    "description": "Stops the stray system Copy menu when you right-click a button or empty space. Copying selected text and editing menus still work.",
     "detail": "docs/DETAIL.md"
   }
 }

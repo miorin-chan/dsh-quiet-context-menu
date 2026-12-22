@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Ruhiges Kontextmenü",
-    "description": "Unterdrückt versehentliche native Copy-Kontextmenüs ohne Textauswahl und erhält das Kopieren markierter Texte, Eingabemenüs und DSH-Menüs."
+    "description": "Verhindert das überflüssige System-Menü „Copy“ beim Rechtsklick auf Schaltflächen oder leere Flächen. Markierter Text lässt sich weiter kopieren, Eingabemenüs bleiben erhalten."
   }
 }
