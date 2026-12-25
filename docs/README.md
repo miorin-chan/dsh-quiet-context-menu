@@ -4,7 +4,7 @@
 - [English README](../README.md) · [中文 README](../README.zh.md)：行为简介与安装方式。
 - [英文详情短文](DETAIL.md) · [中文详情短文](DETAIL.zh.md)：Plugin Manager 详情页展示文本。
 - [浏览器源码](../src/client/index.ts) · [单元测试](../test/client.test.mts)：样式收敛、事件时序与回归测试。
-- [通用约定](../AGENTS.md) · [项目约定](../AGENTS.local.md)：维护规范与检查命令。
+- [项目约定](../AGENTS.md)：维护规范与检查命令。
 
 ## 机制要点
 
