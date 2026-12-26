@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict'
-import { readFile } from 'node:fs/promises'
-import test from 'node:test'
+import test, { type TestContext } from 'node:test'
+import { createTestContext, loadClientBundle } from '@miorin/dsh-plugin-test-kit'
 
-const source = await readFile(new URL('../client.js', import.meta.url), 'utf8')
+const bundle = loadClientBundle(new URL('../client.js', import.meta.url), {
+  expectedId: '@miorin/dsh-quiet-context-menu',
+})
 
 interface FakeRect {
   readonly left: number
@@ -116,7 +118,7 @@ function makeElement(options: {
   return element
 }
 
-function createHarness() {
+function createHarness(t: TestContext) {
   const styles: Array<{ dataset: Record<string, string>; textContent: string; remove: () => void }> = []
   const docListeners = new Map<string, Array<{ fn: (event: unknown) => void; capture: boolean }>>()
   const winListeners = new Map<string, Array<{ fn: (event: unknown) => void; capture: boolean }>>()
@@ -199,13 +201,7 @@ function createHarness() {
     },
   }
 
-  let registration: { id: string; factory: () => { apply: (ctx: unknown) => void } } | undefined
   const window = {
-    __ModuleLoader__: {
-      load(entry: typeof registration) {
-        registration = entry
-      },
-    },
     addEventListener(type: string, fn: (event: unknown) => void, capture?: boolean | { capture?: boolean }) {
       addTo(winListeners, type, fn, capture)
     },
@@ -214,17 +210,29 @@ function createHarness() {
     },
   }
 
-  new Function('window', 'document', source)(window, document)
-  assert.ok(registration, 'client registers with __ModuleLoader__')
+  const prevWindow = Object.getOwnPropertyDescriptor(globalThis, 'window')
+  const prevDocument = Object.getOwnPropertyDescriptor(globalThis, 'document')
+  Object.defineProperty(globalThis, 'window', { value: window, configurable: true, writable: true })
+  Object.defineProperty(globalThis, 'document', { value: document, configurable: true, writable: true })
 
-  const cleanups: Array<() => void> = []
-  const ctx = {
-    effect(run: () => void | (() => void)) {
-      const dispose = run()
-      if (typeof dispose === 'function') cleanups.push(dispose)
-    },
+  let restored = false
+  const restoreGlobals = () => {
+    if (restored) return
+    restored = true
+    if (prevWindow !== undefined) Object.defineProperty(globalThis, 'window', prevWindow)
+    else Reflect.deleteProperty(globalThis, 'window')
+    if (prevDocument !== undefined) Object.defineProperty(globalThis, 'document', prevDocument)
+    else Reflect.deleteProperty(globalThis, 'document')
   }
-  registration.factory().apply(ctx)
+
+  const ctx = createTestContext()
+  bundle.plugin.apply(ctx)
+  const dispose = () => {
+    ctx.disposeSync()
+    ctx.assertClean()
+    restoreGlobals()
+  }
+  t.after(dispose)
 
   const dispatchPointerDown = (event: {
     button: number
@@ -264,9 +272,10 @@ function createHarness() {
   }
 
   return {
-    registration,
+    bundle,
     styles,
-    cleanups,
+    ctx,
+    dispose,
     document,
     window,
     docListeners,
@@ -282,16 +291,16 @@ function createHarness() {
   }
 }
 
-test('mounts control user-select style and cleans up style and listeners on disposal', () => {
-  const h = createHarness()
-  assert.equal(h.registration.id, '@miorin/dsh-quiet-context-menu')
+test('mounts control user-select style and cleans up style and listeners on disposal', t => {
+  const h = createHarness(t)
+  assert.equal(h.bundle.id, '@miorin/dsh-quiet-context-menu')
   assert.equal(h.styles.length, 1)
   assert.equal(h.styles[0]!.dataset.plugin, 'dsh-quiet-context-menu')
   assert.match(h.styles[0]!.textContent, /:where\(/)
   assert.match(h.styles[0]!.textContent, /user-select:\s*none/)
-  assert.equal(h.cleanups.length, 1)
+  assert.equal(h.ctx.activeEffectCount, 1)
 
-  h.cleanups[0]!()
+  h.dispose()
   assert.equal(h.styles.length, 0)
   assert.equal(h.docListeners.get('pointerdown')?.length ?? 0, 0)
   assert.equal(h.docListeners.get('pointercancel')?.length ?? 0, 0)
@@ -301,8 +310,8 @@ test('mounts control user-select style and cleans up style and listeners on disp
   assert.equal(afterDispose.defaultPrevented, false)
 })
 
-test('suppresses macOS right-click auto-word-selection and clears bogus highlight', () => {
-  const h = createHarness()
+test('suppresses macOS right-click auto-word-selection and clears bogus highlight', t => {
+  const h = createHarness(t)
   const target = makeElement({ tagName: 'P' })
 
   h.setActiveRange(null)
@@ -320,8 +329,8 @@ test('suppresses macOS right-click auto-word-selection and clears bogus highligh
   assert.deepEqual(h.selectionOps, ['removeAllRanges'])
 })
 
-test('suppresses macOS Control+Click without pre-existing selection', () => {
-  const h = createHarness()
+test('suppresses macOS Control+Click without pre-existing selection', t => {
+  const h = createHarness(t)
   const target = makeElement({ tagName: 'SPAN' })
 
   h.setActiveRange(null)
@@ -336,8 +345,8 @@ test('suppresses macOS Control+Click without pre-existing selection', () => {
   assert.equal(h.getActiveRange(), null)
 })
 
-test('suppresses off-selection right-click and restores the earlier manual selection', () => {
-  const h = createHarness()
+test('suppresses off-selection right-click and restores the earlier manual selection', t => {
+  const h = createHarness(t)
   const manualContainer = { isConnected: true }
   const manualRange = makeRange({
     text: 'important paragraph',
@@ -360,8 +369,8 @@ test('suppresses off-selection right-click and restores the earlier manual selec
   assert.deepEqual(h.selectionOps, ['removeAllRanges', 'addRange:important paragraph'])
 })
 
-test('preserves native Copy when right-clicking inside an existing manual selection (including 4px inter-line gap)', () => {
-  const h = createHarness()
+test('preserves native Copy when right-clicking inside an existing manual selection (including 4px inter-line gap)', t => {
+  const h = createHarness(t)
   const manualRange = makeRange({
     text: 'line one\nline two',
     rects: [
@@ -380,8 +389,8 @@ test('preserves native Copy when right-clicking inside an existing manual select
   assert.deepEqual(h.selectionOps, [])
 })
 
-test('respects built-in context menus and lets document dismissal listeners run before window cancels', () => {
-  const h = createHarness()
+test('respects built-in context menus and lets document dismissal listeners run before window cancels', t => {
+  const h = createHarness(t)
 
   // 1. Already handled by React/useContextMenu.
   const handled = h.dispatchContextMenu({ defaultPrevented: true })
@@ -401,8 +410,8 @@ test('respects built-in context menus and lets document dismissal listeners run 
   assert.equal(outside.defaultPrevented, true, 'window listener then suppresses native fallback Copy')
 })
 
-test('preserves editable controls, xterm, and readOnly controls with selection, while suppressing non-text or unselected readOnly inputs', () => {
-  const h = createHarness()
+test('preserves editable controls, xterm, and readOnly controls with selection, while suppressing non-text or unselected readOnly inputs', t => {
+  const h = createHarness(t)
 
   const allowedTargets = [
     makeElement({ tagName: 'INPUT', type: 'text' }),
@@ -436,8 +445,8 @@ test('preserves editable controls, xterm, and readOnly controls with selection, 
   }
 })
 
-test('keyboard ContextMenu allows native Copy only when selection intersects the target', () => {
-  const h = createHarness()
+test('keyboard ContextMenu allows native Copy only when selection intersects the target', t => {
+  const h = createHarness(t)
   const insideNode = { isConnected: true }
   const targetWithSelection = makeElement({ tagName: 'DIV', containedNodes: [insideNode] })
   const unrelatedTarget = makeElement({ tagName: 'DIV' })
