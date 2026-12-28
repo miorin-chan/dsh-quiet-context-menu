@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.5 — 2026-12-28
+
+- Minify the client bundle and generate a source map for debugging.
+
 ## 0.1.4 — 2026-12-26
 
 - Support the DSH 0.4.0 release line.
