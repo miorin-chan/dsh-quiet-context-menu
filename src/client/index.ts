@@ -25,6 +25,7 @@
  */
 
 import type { Context } from '@deepseek-ai/cordis'
+import { mountPluginStyle } from '@miorin/dsh-client-micro-ui/style'
 
 const PLUGIN_ID = 'dsh-quiet-context-menu'
 
@@ -196,10 +197,7 @@ function restoreSelection(priorRange: Range | null): void {
 
 export function apply(ctx: Context): void {
   ctx.effect(() => {
-    const style = document.createElement('style')
-    style.dataset.plugin = PLUGIN_ID
-    style.textContent = CONTROL_SELECT_CSS
-    document.head.appendChild(style)
+    const unmountStyle = mountPluginStyle(PLUGIN_ID, CONTROL_SELECT_CSS)
 
     let pendingGesture: GestureSnapshot | null = null
 
@@ -277,7 +275,7 @@ export function apply(ctx: Context): void {
       document.removeEventListener('pointerdown', onPointerDown, true)
       document.removeEventListener('pointercancel', clearPending, true)
       window.removeEventListener('contextmenu', onContextMenu)
-      style.remove()
+      unmountStyle()
     }
   }, `${PLUGIN_ID}: guard`)
 }

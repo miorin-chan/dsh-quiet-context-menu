@@ -11,6 +11,9 @@ importers:
       '@deepseek-ai/cordis':
         specifier: 4.3.0
         version: 4.3.0
+      '@miorin/dsh-client-micro-ui':
+        specifier: link:../../packages/dsh-client-micro-ui
+        version: link:../../packages/dsh-client-micro-ui
       '@miorin/dsh-plugin-test-kit':
         specifier: 0.1.1
         version: 0.1.1
