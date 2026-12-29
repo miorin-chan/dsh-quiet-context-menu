@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.6 — 2026-12-29
+
+- Mount styles via shared mountPluginStyle.
+
 ## 0.1.5 — 2026-12-28
 
 - Minify the client bundle and generate a source map for debugging.
