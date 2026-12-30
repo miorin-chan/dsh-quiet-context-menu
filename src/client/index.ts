@@ -195,7 +195,7 @@ function restoreSelection(priorRange: Range | null): void {
   }
 }
 
-export function apply(ctx: Context): void {
+export function apply(ctx: Pick<Context, 'effect'>): void {
   ctx.effect(() => {
     const unmountStyle = mountPluginStyle(PLUGIN_ID, CONTROL_SELECT_CSS)
 
