@@ -25,7 +25,7 @@
  */
 
 import type { Context } from '@deepseek-ai/cordis'
-import { mountPluginStyle } from '@miorin/dsh-client-micro-ui/style'
+import { mountPluginStyle } from '@miorin/workbench-ui/style'
 
 const PLUGIN_ID = 'dsh-quiet-context-menu'
 

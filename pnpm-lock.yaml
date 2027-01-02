@@ -11,10 +11,10 @@ importers:
       '@deepseek-ai/cordis':
         specifier: 4.3.1-alpha.3
         version: 4.3.1-alpha.3
-      '@miorin/dsh-client-micro-ui':
-        specifier: 0.1.2
-        version: 0.1.2
       '@miorin/dsh-plugin-test-kit':
+        specifier: 0.1.1
+        version: 0.1.1
+      '@miorin/workbench-ui':
         specifier: 0.1.1
         version: 0.1.1
       '@types/node':
@@ -200,15 +200,6 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@miorin/dsh-client-micro-ui@0.1.2':
-    resolution: {integrity: sha512-y2R2fa/HA51eoxfhWe0wISaIn7ns4dpfvMXDZlONDe6+gkDKTAolVWcgZJcHztxHSjY7eKhcPPn6+ANtfrxm+Q==}
-    engines: {node: ^22.18.0 || >=24.11.0}
-    peerDependencies:
-      react: ^18.3.0 || ^19.0.0
-    peerDependenciesMeta:
-      react:
-        optional: true
-
   '@miorin/dsh-plugin-test-kit@0.1.1':
     resolution: {integrity: sha512-Z8hPOPGpqEduHSn3h7n851kIoI0dJ/kKlLwrVip0tXayaO5edR/rmcKE1qwt48yhg9zJpQcrj6oYFEgCHxn2JQ==}
     engines: {node: ^22.18.0 || >=24.11.0}
@@ -219,6 +210,18 @@ packages:
     peerDependenciesMeta:
       jsdom:
         optional: true
+      react:
+        optional: true
+      react-dom:
+        optional: true
+
+  '@miorin/workbench-ui@0.1.1':
+    resolution: {integrity: sha512-mZV4gzy9XYtUdIqiWm0A/FZShh5FtH/gtXNbFh9SqBLbqTgEXZUaqUZZpoUV0LMz4SYCsGecuZy3J+Hlzi+bFw==}
+    engines: {node: ^22.18.0 || >=24.11.0}
+    peerDependencies:
+      react: ^18.3.0 || ^19.0.0
+      react-dom: ^18.3.0 || ^19.0.0
+    peerDependenciesMeta:
       react:
         optional: true
       react-dom:
@@ -330,9 +333,9 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@miorin/dsh-client-micro-ui@0.1.2': {}
-
   '@miorin/dsh-plugin-test-kit@0.1.1': {}
+
+  '@miorin/workbench-ui@0.1.1': {}
 
   '@standard-schema/spec@1.1.0': {}
 
