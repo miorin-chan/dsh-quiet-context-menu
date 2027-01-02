@@ -15,6 +15,6 @@
 
 ## 安装
 
-可直接安装 `@miorin/dsh-quiet-context-menu`；也可检出本目录并执行 `pnpm install && npm test`，
+可直接安装 `@miorin/dsh-quiet-context-menu`；也可检出本目录并执行 `pnpm install && pnpm test`，
 再在 DeepSeek Harness 的 **插件** → **添加插件** 中链接本目录。
 维护与验证说明见[文档索引](docs/README.md)。

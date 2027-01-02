@@ -17,6 +17,6 @@ or blank areas in DeepSeek Harness, while preserving intentional manual selectio
 
 ## Installation
 
-Install `@miorin/dsh-quiet-context-menu`, or prepare this local checkout with `pnpm install && npm test`
+Install `@miorin/dsh-quiet-context-menu`, or prepare this local checkout with `pnpm install && pnpm test`
 and link the directory in DeepSeek Harness **Plugins** → **Add plugin**.
 See the [maintenance index](docs/README.md) for development and verification details.
